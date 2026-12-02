@@ -1,0 +1,25 @@
+[package]
+name = "openstudio"
+description = "Embeddable Visual Studio 2022-style tooling studio for egui: dockable tool windows, auto-hide, menus, plugins and workspace profiles."
+version = "0.2.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+openstudio-core.workspace = true
+egui.workspace = true
+egui_dock.workspace = true
+egui_extras.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+directories.workspace = true
+rfd.workspace = true
+
+[dev-dependencies]
+egui_kittest.workspace = true
+tempfile.workspace = true
+
+[lints]
+workspace = true

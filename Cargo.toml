@@ -1,0 +1,111 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/openstudio-core",
+    "crates/openstudio",
+    "crates/openstudio-catalog",
+    "plugins/ai-chat",
+    "plugins/audio-trace",
+    "apps/audio-trace-studio",
+    "tools/openstudio-mcp",
+    "tools/hot-reload",
+    "tools/version-bump",
+    "plugins/midi-master",
+    "apps/midi-master-studio",
+    "plugins/sql",
+    "plugins/cloudflare",
+    "plugins/git",
+    "plugins/playwright",
+    "plugins/mudworks",
+    "plugins/duplo",
+    "apps/duplo-studio",
+    "apps/dev-studio",
+    "plugins/spx-strategy",
+    "apps/spx-studio",
+    "plugins/marketing",
+    "plugins/sdimage",
+    "apps/marketing-studio",
+    "apps/sd-studio",
+]
+# openstudio-demo depends on the sql, jira, confluence and github sample plugins, which are
+# not in this checkout. Add them (and the demo) back to `members` when they are restored.
+exclude = ["apps/openstudio-demo"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/your-org/openstudio"
+
+[workspace.dependencies]
+openstudio-core = { path = "crates/openstudio-core", version = "0.2.0" }
+openstudio = { path = "crates/openstudio", version = "0.2.0" }
+openstudio-catalog = { path = "crates/openstudio-catalog", version = "0.1.0" }
+openstudio-plugin-ai-chat = { path = "plugins/ai-chat", version = "0.3.0" }
+openstudio-plugin-audio-trace = { path = "plugins/audio-trace", version = "0.1.0" }
+openstudio-plugin-midi-master = { path = "plugins/midi-master", version = "0.1.0" }
+openstudio-plugin-sql = { path = "plugins/sql", version = "0.1.0" }
+openstudio-plugin-cloudflare = { path = "plugins/cloudflare", version = "0.1.0" }
+openstudio-plugin-git = { path = "plugins/git", version = "0.1.0" }
+openstudio-plugin-playwright = { path = "plugins/playwright", version = "0.1.0" }
+openstudio-plugin-mudworks = { path = "plugins/mudworks", version = "0.1.0" }
+openstudio-plugin-duplo = { path = "plugins/duplo", version = "0.1.0" }
+openstudio-plugin-spx-strategy = { path = "plugins/spx-strategy", version = "0.1.0" }
+openstudio-plugin-marketing = { path = "plugins/marketing", version = "0.1.0" }
+openstudio-plugin-sdimage = { path = "plugins/sdimage", version = "0.1.0" }
+
+egui = "0.36"
+eframe = { version = "0.36", default-features = false, features = [
+    "default_fonts",
+    "glow",
+    "accesskit",
+    "wayland",
+    "x11",
+] }
+egui_extras = "0.36"
+egui_dock = "0.21.1"
+egui_kittest = "0.36"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+directories = "6"
+indexmap = { version = "2", features = ["serde"] }
+tempfile = "3"
+rayon = "1.12"
+realfft = "3.5"
+hound = "3.5"
+flate2 = "1.1"
+tar = "0.4"
+ureq = "3.5"
+tiff = "0.11"
+toml = "1.1"
+png = "0.18"
+symphonia = { version = "0.5", features = ["all"] }
+rfd = "0.17"
+cpal = "0.18"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+
+[profile.dev.package."*"]
+opt-level = 2
+# Dependency debuginfo is most of target/debug's size and is rarely useful for optimized deps.
+# Backtraces through our own crates are unaffected (they keep full debuginfo).
+debug = false
+
+# The audio-trace pipeline crunches tens of millions of flight samples; unoptimized it runs
+# 10-30x slower, so debug builds of the app optimize it too (it keeps its debuginfo).
+[profile.dev.package.openstudio-plugin-audio-trace]
+opt-level = 2
+
+# The MIDI Master synth renders whole songs sample by sample; keep debug builds responsive.
+[profile.dev.package.openstudio-plugin-midi-master]
+opt-level = 2
+
+# The Duplo Builder rasterizes its 3D preview in software; keep debug builds responsive.
+[profile.dev.package.openstudio-plugin-duplo]
+opt-level = 2

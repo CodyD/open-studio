@@ -1,0 +1,5 @@
+#!/bin/sh
+# Bumps the version (patch) of every workspace crate with changes in this commit, and stages
+# the updated manifests and Cargo.lock. See tools/version-bump. Installed with:
+#   git config core.hooksPath .githooks
+exec cargo run -q -p openstudio-bump -- apply --staged --git-add

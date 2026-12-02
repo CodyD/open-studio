@@ -1,0 +1,8 @@
+[alias]
+# Hot reload: `cargo hot` runs the default app below, `cargo hot duplo-studio` another one,
+# `cargo hot -r` a release build.
+hot = "run -q -p openstudio-hot --"
+
+[env]
+# The app `cargo hot` runs when none is named.
+OPENSTUDIO_HOT_APP = "marketing-studio"

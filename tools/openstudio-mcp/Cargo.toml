@@ -1,0 +1,18 @@
+[package]
+name = "openstudio-mcp"
+description = "MCP server (stdio) that helps AI agents write, validate, scaffold and build OpenStudio plugins."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+openstudio-core.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints]
+workspace = true

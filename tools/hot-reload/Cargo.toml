@@ -1,0 +1,15 @@
+[package]
+name = "openstudio-hot"
+description = "Development hot reload for OpenStudio apps: rebuilds on source changes and swaps the running app, keeping its workspace."
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[[bin]]
+name = "openstudio-hot"
+path = "src/main.rs"
+
+[lints]
+workspace = true
